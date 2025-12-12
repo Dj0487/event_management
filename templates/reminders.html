@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}My Reminders - EventHub{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>My Reminders</h1>
+        <p class="lead">Events you've set reminders for</p>
+    </div>
+</div>
+
+<div class="row">
+    {% if reminders %}
+        {% for reminder in reminders %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ reminder.image_url or 'https://picsum.photos/seed/event' + reminder.id|string + '/800/600.jpg' }}" class="card-img-top" alt="{{ reminder.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ reminder.name }}</h5>
+                    <p class="card-text">{{ reminder.description[:100] }}{% if reminder.description|length > 100 %}...{% endif %}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar"></i> {{ reminder.date }}
+                            <i class="bi bi-clock ms-2"></i> {{ reminder.time }}
+                        </small>
+                        <span class="badge bg-primary">{{ reminder.category }}</span>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="bi bi-bell"></i> Reminder: {{ reminder.reminder_time }}
+                        </small>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="/event/{{ reminder.id }}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <h4>You haven't set any reminders</h4>
+                <p>Browse events and set reminders to get notified before they start.</p>
+                <a href="/events" class="btn btn-primary">Browse Events</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

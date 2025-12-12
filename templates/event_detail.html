@@ -1,0 +1,47 @@
+<!-- Add this modal to the event_detail.html template, before the closing body tag -->
+<div class="modal fade" id="reminderModal" tabindex="-1" aria-labelledby="reminderModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reminderModalLabel">Set Reminder</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/reminders/add/{{ event.id }}" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="reminder_time" class="form-label">Remind me</label>
+                        <select class="form-select" id="reminder_time" name="reminder_time" required>
+                            <option value="">Select reminder time</option>
+                            <option value="15 minutes before">15 minutes before</option>
+                            <option value="30 minutes before">30 minutes before</option>
+                            <option value="1 hour before">1 hour before</option>
+                            <option value="1 day before">1 day before</option>
+                            <option value="1 week before">1 week before</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <p>Event: <strong>{{ event.name }}</strong></p>
+                        <p>Date: <strong>{{ event.date }} at {{ event.time }}</strong></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Set Reminder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Replace the setReminder function with this -->
+<script>
+    function setReminder() {
+        if (user){ 
+        // Open the reminder modal
+        const reminderModal = new bootstrap.Modal(document.getElementById('reminderModal'));
+        reminderModal.show();}
+         else {
+        window.location.href = '/login';
+         }
+    }
+</script>

@@ -1,0 +1,82 @@
+<!-- templates/create_event.html -->
+{% extends "base.html" %}
+
+{% block title %}Create Event - EventHub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">Create a New Event</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/create-event">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Event Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="date" name="date" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="time" class="form-label">Time</label>
+                            <input type="time" class="form-control" id="time" name="time" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="region" class="form-label">Region</label>
+                            <select class="form-select" id="region" name="region" required>
+                                <option value="">Select a region</option>
+                                <option value="Downtown">Downtown</option>
+                                <option value="Midtown">Midtown</option>
+                                <option value="Uptown">Uptown</option>
+                                <option value="Westside">Westside</option>
+                                <option value="Eastside">Eastside</option>
+                                <option value="Riverside">Riverside</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Party">Party</option>
+                                <option value="Comedy">Comedy</option>
+                                <option value="Magic Show">Magic Show</option>
+                                <option value="Music Festival">Music Festival</option>
+                                <option value="Food & Drink">Food & Drink</option>
+                                <option value="Conference">Conference</option>
+                                <option value="Art">Art</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Family">Family</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="organizer" class="form-label">Organizer</label>
+                        <input type="text" class="form-control" id="organizer" name="organizer" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="image_url" class="form-label">Image URL (optional)</label>
+                        <input type="url" class="form-control" id="image_url" name="image_url">
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Create Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
